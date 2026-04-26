@@ -10,13 +10,12 @@ def home():
 
 @app.route("/run", methods=["POST"])
 def run():
-    code = request.json.get("code", "")
-
-    with open("/tmp/code.py", "w") as f:
-        f.write(code)
+    file = request.files.get("file")
+    path = "/tmp/code.py"
+    file.save(path)
 
     result = subprocess.run(
-        ["python", "/tmp/code.py"],
+        ["python", path],
         capture_output=True,
         text=True,
         timeout=3
