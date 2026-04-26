@@ -22,7 +22,6 @@ def run():
         text=True,
         timeout=3
     )
-
     return {
         "stdout": result.stdout,
         "stderr": result.stderr
